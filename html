@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RupeeRoot - Financial Services</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Define custom colors and font for Tailwind */
+        :root {
+            --rr-primary: #1e40af; /* Tailwind blue-700 */
+            --rr-secondary: #06b6d4; /* Tailwind cyan-500 */
+            --rr-accent: #f59e0b; /* Tailwind amber-500 */
+        }
+        
+        .tailwind-config {
+            display: none;
+        }
+
+        /* Custom styles for professional gradient background */
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Custom class for fixed navbar with backdrop filter */
+        .navbar-fixed {
+            backdrop-filter: blur(10px);
+            background-color: rgba(30, 64, 175, 0.9); /* Opaque Blue */
+            transition: background-color 0.3s ease;
+        }
+
+        /* Scroll Animation (Fade up) */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar for modal content */
+        #modal-content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        #modal-content-area::-webkit-scrollbar-thumb {
+            background-color: var(--rr-secondary);
+            border-radius: 4px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'rr-primary': 'var(--rr-primary)',
+                        'rr-secondary': 'var(--rr-secondary)',
+                        'rr-accent': 'var(--rr-accent)',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 p-4 transition-all duration-300 navbar-fixed">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-white tracking-wider flex items-center">
+                <span class="text-rr-accent mr-1 text-3xl">₹</span> RupeeRoot
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-white hover:text-rr-accent transition-colors font-medium">Home</a>
+                <a href="#services" class="text-white hover:text-rr-accent transition-colors font-medium">Services</a>
+                <a href="#about" class="text-white hover:text-rr-accent transition-colors font-medium">About Us</a>
+                <a href="#contact" class="px-4 py-2 bg-rr-accent text-rr-primary font-semibold rounded-lg hover:bg-amber-400 transition-colors shadow-md">Get Started</a>
+            </div>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-btn" class="text-white md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer (Hidden by default) -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-rr-primary/95 z-40 transform -translate-x-full transition-transform duration-300 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#home" class="text-white text-3xl font-medium hover:text-rr-accent transition-colors menu-link">Home</a>
+            <a href="#services" class="text-white text-3xl font-medium hover:text-rr-accent transition-colors menu-link">Services</a>
+            <a href="#about" class="text-white text-3xl font-medium hover:text-rr-accent transition-colors menu-link">About Us</a>
+            <a href="#contact" class="px-6 py-3 bg-rr-accent text-rr-primary font-bold rounded-lg hover:bg-amber-400 transition-colors shadow-lg menu-link">Get Started</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex flex-col items-center justify-center text-center text-white p-4">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h1 class="text-5xl sm:text-7xl font-extrabold fade-in-up">
+                Building India's Financial Future
+            </h1>
+            <p class="text-xl sm:text-2xl font-light opacity-90 fade-in-up" style="transition-delay: 0.2s;">
+                Integrated solutions for Investment Banking, Wealth Management, and Capital Markets.
+            </p>
+            <a href="#services" class="inline-block mt-8 px-8 py-3 bg-rr-secondary text-white font-semibold rounded-full shadow-xl hover:bg-cyan-400 transition transform hover:scale-105 fade-in-up" style="transition-delay: 0.4s;">
+                Explore Our Expertise
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white p-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-4 text-rr-primary fade-in-up">Integrated Financial Solutions</h2>
+            <p class="text-xl text-center mb-16 text-gray-600 fade-in-up" style="transition-delay: 0.1s;">A comprehensive suite of services tailored to your financial goals. Click any card for detailed information.</p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- Service Card 1: Investment Banking -->
+                <button data-service-id="ib" class="service-card bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-rr-secondary fade-in-up text-left transform hover:scale-[1.02]">
+                    <div class="text-4xl text-rr-secondary mb-4">🏛️</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-rr-primary">Investment Banking</h3>
+                    <p class="text-gray-600">
+                        Strategic advisory services for Mergers & Acquisitions (M&A), IPOs, QIPs, and corporate restructuring. We help businesses raise capital and execute complex transactions with precision.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                        <li>Capital Markets Advisory</li>
+                        <li>Mergers & Acquisitions</li>
+                        <li>Private Equity Syndication</li>
+                    </ul>
+                </button>
+
+                <!-- Service Card 2: Wealth Management -->
+                <button data-service-id="wm" class="service-card bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-rr-accent fade-in-up text-left transform hover:scale-[1.02]" style="transition-delay: 0.2s;">
+                    <div class="text-4xl text-rr-accent mb-4">💰</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-rr-primary">Private Wealth Management</h3>
+                    <p class="text-gray-600">
+                        Bespoke financial planning and portfolio management for high-net-worth individuals (HNIs) and family offices. Our focus is on long-term capital preservation and growth.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                        <li>Retirement & Estate Planning</li>
+                        <li>Alternative Investments</li>
+                        <li>Asset Allocation Strategy</li>
+                    </ul>
+                </button>
+
+                <!-- Service Card 3: Institutional Equity & Broking -->
+                <button data-service-id="ie" class="service-card bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-rr-primary fade-in-up text-left transform hover:scale-[1.02]" style="transition-delay: 0.4s;">
+                    <div class="text-4xl text-rr-primary mb-4">📈</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-rr-primary">Institutional Equities</h3>
+                    <p class="text-gray-600">
+                        Providing comprehensive research, sales, and trading services to domestic and global institutional investors. Access deep market insights and efficient execution.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                        <li>In-depth Research Reports</li>
+                        <li>Block Trade Execution</li>
+                        <li>Derivatives & Arbitrage</li>
+                    </ul>
+                </button>
+
+                <!-- Service Card 4: Fixed Income & Structured Products -->
+                <button data-service-id="fi" class="service-card bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-rr-accent fade-in-up text-left transform hover:scale-[1.02]" style="transition-delay: 0.6s;">
+                    <div class="text-4xl text-rr-accent mb-4">🔗</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-rr-primary">Fixed Income & Bonds</h3>
+                    <p class="text-gray-600">
+                        Expertise in government securities, corporate bonds, and structured debt instruments. We offer yield-enhancing opportunities with a focus on credit risk mitigation.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                        <li>Debt Syndication</li>
+                        <li>Commercial Papers</li>
+                        <li>Securitization Advisory</li>
+                    </ul>
+                </button>
+                
+                <!-- Service Card 5: Digital & Fintech Solutions -->
+                <button data-service-id="ft" class="service-card bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-rr-primary fade-in-up text-left transform hover:scale-[1.02]" style="transition-delay: 0.8s;">
+                    <div class="text-4xl text-rr-primary mb-4">💻</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-rr-primary">Fintech & Digital</h3>
+                    <p class="text-gray-600">
+                        Leveraging technology to deliver seamless and efficient financial experiences. Our proprietary platforms offer real-time analytics and self-service capabilities.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                        <li>Proprietary Trading Platforms</li>
+                        <li>AI-driven Portfolio Tools</li>
+                        <li>API Integration Services</li>
+                    </ul>
+                </button>
+
+                 <!-- Service Card 6: Insurance & Risk Management -->
+                <button data-service-id="rm" class="service-card bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-rr-secondary fade-in-up text-left transform hover:scale-[1.02]" style="transition-delay: 1.0s;">
+                    <div class="text-4xl text-rr-secondary mb-4">🛡️</div>
+                    <h3 class="text-2xl font-semibold mb-3 text-rr-primary">Risk & Insurance</h3>
+                    <p class="text-gray-600">
+                        Comprehensive risk assessment and tailored insurance solutions for personal and business assets, ensuring financial protection against unforeseen events.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                        <li>Life and Health Insurance</li>
+                        <li>Business Interruption Policy</li>
+                        <li>Credit Risk Management</li>
+                    </ul>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100 p-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-rr-primary fade-in-up">Our Vision & History</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-12 text-gray-600 fade-in-up" style="transition-delay: 0.1s;">
+                Founded on principles of trust and expertise, RupeeRoot has been a partner in India's growth story for over three decades. Our commitment is to client-centricity and sustained excellence.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="bg-white p-6 rounded-xl shadow-md fade-in-up" style="transition-delay: 0.2s;">
+                    <h3 class="text-xl font-semibold text-rr-secondary mb-3">Client Focus</h3>
+                    <p class="text-gray-600">Every strategy is built around the unique needs and aspirations of our clients, ensuring alignment and transparency.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md fade-in-up" style="transition-delay: 0.4s;">
+                    <h3 class="text-xl font-semibold text-rr-secondary mb-3">Unmatched Expertise</h3>
+                    <p class="text-gray-600">Our teams comprise industry veterans and dynamic young talent, offering a balanced perspective on global and local markets.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md fade-in-up" style="transition-delay: 0.6s;">
+                    <h3 class="text-xl font-semibold text-rr-secondary mb-3">Innovation in Finance</h3>
+                    <p class="text-600">We continuously invest in technology to bring cutting-edge research, execution speed, and digital security to our operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 p-4 hero-bg text-white">
+        <div class="max-w-xl mx-auto text-center">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-4 fade-in-up">Let's Discuss Your Goals</h2>
+            <p class="text-xl mb-10 opacity-90 fade-in-up" style="transition-delay: 0.1s;">
+                Reach out to our advisory team for a confidential consultation.
+            </p>
+            <form id="contact-form" class="flex flex-col gap-5 bg-white p-8 rounded-xl shadow-2xl fade-in-up" style="transition-delay: 0.2s;">
+                <input type="text" placeholder="Full Name" required class="p-4 border border-gray-300 rounded-lg focus:ring-rr-accent focus:border-rr-accent text-gray-800">
+                <input type="email" placeholder="Work Email" required class="p-4 border border-gray-300 rounded-lg focus:ring-rr-accent focus:border-rr-accent text-gray-800">
+                <select required class="p-4 border border-gray-300 rounded-lg focus:ring-rr-accent focus:border-rr-accent text-gray-800">
+                    <option value="" disabled selected>Select Area of Interest</option>
+                    <option value="ib">Investment Banking</option>
+                    <option value="wm">Wealth Management</option>
+                    <option value="is">Institutional Equities</option>
+                    <option value="other">Other</option>
+                </select>
+                <textarea placeholder="Your Message or Inquiry" rows="4" required class="p-4 border border-gray-300 rounded-lg focus:ring-rr-accent focus:border-rr-accent text-gray-800"></textarea>
+                <button type="submit" class="p-4 bg-rr-accent text-rr-primary font-bold rounded-lg shadow-lg hover:bg-amber-400 transition-colors transform hover:scale-[1.01]">
+                    Submit Inquiry
+                </button>
+                <div id="form-message" class="text-center mt-4 hidden text-sm font-semibold text-rr-primary"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white p-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-rr-accent">RupeeRoot</h4>
+                <p class="text-sm text-gray-400">Integrated Financial Services for the Global Indian.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4 text-rr-secondary">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#services" class="hover:text-white transition-colors">Our Services</a></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">Corporate Profile</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4 text-rr-secondary">Disclosures</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Disclaimer</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">SEBI Mandates</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4 text-rr-secondary">Connect</h4>
+                <p class="text-sm text-gray-400">Email: info@rupeeroot.com</p>
+                <p class="text-sm text-gray-400">Phone: +91 1234 567890</p>
+                <div class="flex space-x-3 mt-3">
+                    <!-- Social Media Placeholder Icons -->
+                    <a href="#" class="text-gray-400 hover:text-rr-secondary transition-colors text-xl">🔗</a>
+                    <a href="#" class="text-gray-400 hover:text-rr-secondary transition-colors text-xl">💼</a>
+                    <a href="#" class="text-gray-400 hover:text-rr-secondary transition-colors text-xl">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-gray-700 text-center text-xs text-gray-500">
+            &copy; 2025 RupeeRoot Financial Services. All rights reserved.
+        </div>
+    </footer>
+    
+    <!-- Service Detail Modal (Hidden by default) -->
+    <div id="service-modal" class="fixed inset-0 bg-black bg-opacity-75 z-[60] hidden items-center justify-center p-4" onclick="closeModal(event, true)">
+        <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto transform scale-100 transition-all duration-300" id="modal-content-area" onclick="event.stopPropagation()">
+            <div class="p-6 md:p-10">
+                <div class="flex justify-between items-start mb-6 border-b pb-4">
+                    <h3 class="text-3xl font-bold text-rr-primary" id="modal-title"></h3>
+                    <button id="modal-close-btn" class="text-gray-500 hover:text-red-600 text-4xl font-light leading-none" onclick="closeModal()">&times;</button>
+                </div>
+                
+                <p class="text-lg text-gray-700 mb-8" id="modal-description"></p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-2xl font-semibold mb-4 text-rr-secondary">Core Benefits</h4>
+                        <ul class="space-y-3 text-gray-600 list-disc list-inside ml-4" id="modal-benefits"></ul>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-semibold mb-4 text-rr-secondary">Who We Serve</h4>
+                        <ul class="space-y-3 text-gray-600 list-disc list-inside ml-4" id="modal-audience"></ul>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t text-center">
+                    <a href="#contact" id="modal-cta-btn" onclick="closeModal()" class="inline-block px-8 py-3 bg-rr-accent text-rr-primary font-bold rounded-lg hover:bg-amber-400 transition-colors transform hover:scale-105 shadow-lg">
+                        Request a Consultation for This Service
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Service Details Data (The "Landing Page" Content) ---
+        const serviceDetails = {
+            ib: {
+                title: "Investment Banking & Capital Advisory",
+                description: "Our Investment Banking division provides tailored financial and strategic advice to corporations, institutions, and governments, facilitating transformational growth through capital raising and transactional excellence.",
+                benefits: [
+                    "Seamless M&A execution and integration support.",
+                    "Strategic advice on IPOs, QIPs, and rights issues.",
+                    "Expert valuation and fairness opinion services.",
+                    "Deep sector knowledge in Technology, Infra, and Healthcare."
+                ],
+                audience: [
+                    "Mid-to-Large Cap Corporations",
+                    "Government & Public Sector Entities",
+                    "Private Equity Funds",
+                    "Promoters seeking strategic sale/acquisition"
+                ]
+            },
+            wm: {
+                title: "Private Wealth Management",
+                description: "We offer sophisticated, personalized wealth management strategies designed for wealth creation, preservation, and seamless inter-generational transfer, managed by trusted advisors.",
+                benefits: [
+                    "Customized asset allocation across global markets.",
+                    "Access to exclusive alternative investment funds.",
+                    "Comprehensive retirement and estate planning.",
+                    "Dedicated family office services for complex needs."
+                ],
+                audience: [
+                    "High Net Worth Individuals (HNIs)",
+                    "Ultra High Net Worth Individuals (UHNIs)",
+                    "Family Offices",
+                    "Founders/Entrepreneurs post-exit"
+                ]
+            },
+            ie: {
+                title: "Institutional Equities & Broking",
+                description: "Providing institutional investors with actionable research, extensive market access, and superior execution capabilities across cash and derivatives segments.",
+                benefits: [
+                    "Top-ranked, proprietary fundamental research.",
+                    "Efficient block deal and trade execution.",
+                    "Dedicated desk for Derivatives, Arbitrage, and Structured Trades.",
+                    "Global coverage with local market expertise."
+                ],
+                audience: [
+                    "Mutual Funds & Asset Managers",
+                    "Hedge Funds & Sovereign Wealth Funds",
+                    "Pension Funds & Insurance Companies",
+                    "Foreign Institutional Investors (FIIs)"
+                ]
+            },
+            fi: {
+                title: "Fixed Income, Bonds & Debt Instruments",
+                description: "Our fixed income desk offers comprehensive advisory on debt capital markets, providing solutions for issuers to raise funds and for investors to secure stable, credit-risk-mitigated returns.",
+                benefits: [
+                    "Structuring and placement of corporate bonds and NCDs.",
+                    "Advisory on government securities and Treasury bills.",
+                    "Debt syndication and refinancing solutions.",
+                    "Detailed credit rating analysis and monitoring."
+                ],
+                audience: [
+                    "Treasury Departments of Banks",
+                    "Corporate CFOs seeking debt capital",
+                    "Institutions seeking stable yield",
+                    "High-credit-quality fixed income investors"
+                ]
+            },
+            ft: {
+                title: "Fintech & Digital Financial Solutions",
+                description: "Driving the future of finance with cutting-edge technology. We offer digital platforms that simplify investing, trading, and portfolio management, providing control at your fingertips.",
+                benefits: [
+                    "Proprietary trading and analytical dashboards.",
+                    "AI and machine learning for risk modeling.",
+                    "Secure, robust, and scalable API services.",
+                    "24/7 client portal access for self-service portfolio management."
+                ],
+                audience: [
+                    "Tech-savvy Retail Investors",
+                    "Proprietary Trading Firms",
+                    "External Portfolio Managers",
+                    "Businesses requiring integrated financial APIs"
+                ]
+            },
+            rm: {
+                title: "Risk Management & Insurance Advisory",
+                description: "A proactive approach to protecting wealth and assets. We identify, analyze, and mitigate financial and operational risks through bespoke insurance and risk advisory products.",
+                benefits: [
+                    "Tailored life, health, and general insurance portfolios.",
+                    "Corporate risk assessment and mitigation strategies.",
+                    "Business continuity planning and key-man insurance.",
+                    "Credit risk management solutions for lending entities."
+                ],
+                audience: [
+                    "Individuals seeking comprehensive personal protection",
+                    "Corporations managing business risks",
+                    "HNIs requiring asset protection strategies",
+                    "Lending and financial institutions"
+                ]
+            }
+        };
+
+        const modal = document.getElementById('service-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const modalBenefits = document.getElementById('modal-benefits');
+        const modalAudience = document.getElementById('modal-audience');
+
+        function openModal(serviceId) {
+            const data = serviceDetails[serviceId];
+            if (!data) return;
+
+            // Populate content
+            modalTitle.textContent = data.title;
+            modalDescription.textContent = data.description;
+            
+            // Populate benefits list
+            modalBenefits.innerHTML = '';
+            data.benefits.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                modalBenefits.appendChild(li);
+            });
+
+            // Populate audience list
+            modalAudience.innerHTML = '';
+            data.audience.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                modalAudience.appendChild(li);
+            });
+
+            // Display modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden'); // Prevent background scrolling
+        }
+
+        function closeModal(event, backdropClick) {
+            // Check if the click was on the backdrop, not the modal content area
+            if (backdropClick && event.target !== modal) return;
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Add event listeners to all service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const serviceId = card.getAttribute('data-service-id');
+                openModal(serviceId);
+            });
+        });
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('-translate-x-full');
+        });
+
+        // Close mobile menu when a link is clicked
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-x-full');
+            });
+        });
+
+
+        // 2. Scroll-triggered animations (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target); // Stop observing once shown
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 3. Contact Form Submission Handling (Preventing alert())
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageBox = document.getElementById('form-message');
+            messageBox.textContent = 'Thank you for your inquiry! Our team will contact you shortly.';
+            messageBox.classList.remove('hidden');
+            messageBox.classList.add('bg-green-100', 'p-3', 'rounded-lg');
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+                messageBox.classList.remove('bg-green-100', 'p-3', 'rounded-lg');
+            }, 5000);
+        });
+
+        // 4. Smooth Scrolling (For desktop menu items)
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    // Prevent default only if it's an internal link
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
